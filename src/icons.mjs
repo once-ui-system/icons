@@ -1,6 +1,7 @@
 import { circle, dot, flip, line, rect, rounded, turn } from "./primitives.mjs";
 import { CORE_ICONS } from "./icons-core.mjs";
 import { APP_ICONS } from "./icons-apps.mjs";
+import { VENUE_ICONS } from "./icons-venues.mjs";
 
 // Shared skeletons: chevrons and arrows are one drawing turned four ways.
 const CHEVRON = [[9, 4.75], [16.25, 12], [9, 19.25]];
@@ -106,4 +107,4 @@ ICONS.chat = (s) => [{ d: (() => {
 })(), fill: true }];
 
 
-Object.assign(ICONS, CORE_ICONS, APP_ICONS);
+Object.assign(ICONS, CORE_ICONS, APP_ICONS, VENUE_ICONS);
