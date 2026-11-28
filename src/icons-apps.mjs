@@ -30,15 +30,19 @@ export const APP_ICONS = {
       { d: line(f[0], f[1]) },
     ];
   },
+  // A flat brush, upright: handle, ferrule band, bristle block with two splits.
   brush: (s) => {
-    const head = rot([[8.75, 13], [15.25, 13], [15.25, 16.25], [12, 21.5], [8.75, 16.25]], 45);
-    const ferrule = rot([[9, 10.25], [15, 10.25], [15, 13], [9, 13]], 45);
-    const handle = rot([[12, 2], [12, 10.25]], 45);
+    const tipR = sq(s) ? 0 : 1.5;
+    const band = Math.min(s.rect * 0.25, 1);
+    const foot = Math.min(s.corner * 1.6, 2.5);
     return [
-      { d: line(handle[0], handle[1]) },
-      { d: rounded(ferrule, fil(s, 0.3), true), fill: true },
-      { d: rounded(head, Math.max(s.corner * 1.2, 0.4), true), fill: true },
-      { d: "", knock: true, only: "solid", cut: past(...rot([[8.5, 13], [15.5, 13]], 45), 0.6) },
+      { d: rounded([[10.5, 9.75], [10.5, 2.75], [13.5, 2.75], [13.5, 9.75]], tipR), fill: true },
+      { d: rect(6.75, 9.75, 10.5, 4, band), fill: true },
+      { d: rounded([[6.75, 13.75], [6.75, 21.25], [17.25, 21.25], [17.25, 13.75]], foot), only: "line" },
+      { d: rounded([[6.75, 13.75], [17.25, 13.75], [17.25, 21.25], [6.75, 21.25]], foot, true), only: "solid", fill: true },
+      { d: line([10.25, 17.25], [10.25, 21.25]) + line([13.75, 17.25], [13.75, 21.25]), knock: true,
+        cut: line([10.25, 17.25], [10.25, 22.75]) + line([13.75, 17.25], [13.75, 22.75]) },
+      { d: line([6.75, 13.75], [17.25, 13.75]), only: "solid", knock: true, cut: line([5.25, 13.75], [18.75, 13.75]) },
     ];
   },
   lightbulb: () => [
