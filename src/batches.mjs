@@ -14,4 +14,5 @@ export const BATCHES = [
   { id: 10, title: "Shared app icons 4", names: ["ticket", "mapPin", "report", "drag", "moreVertical", "bug", "robot", "sidebar", "wifi", "lifebuoy", "medal", "pieChart", "wrench", "backward"] },
   { id: 11, title: "Shared app icons 5", names: ["ban", "beaker", "paperclip", "checkBadge", "crop", "puzzle", "skipBack", "skipForward", "tv", "ruler", "layout", "aspectRatio", "paragraph"] },
   { id: 12, title: "Venue and product features", names: ["candle", "scent", "leaf", "hourglass", "weight", "door", "stairs", "elevator", "sofa", "washer", "coffee", "car", "tree", "hold", "carabiner", "shoe", "mountains", "dumbbell", "lockers", "thermometer"] },
+  { id: 13, title: "Shared app icons 6", names: ["undo", "redo", "archive", "at", "zoomIn", "zoomOut"] },
 ];

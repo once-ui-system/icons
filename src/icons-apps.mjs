@@ -1,5 +1,5 @@
 // Icons the apps register on top of core's set (see /mnt/project-files/icons/coverage-audit.md).
-import { circle, dot, line, rect, rounded } from "./primitives.mjs";
+import { circle, dot, flip, line, rect, rounded } from "./primitives.mjs";
 
 const sq = (s) => s.cap === "square";
 const fil = (s, k = 1) => Math.max(s.corner * k, 0.3);
@@ -254,4 +254,22 @@ Object.assign(APP_ICONS, {
   aspectRatio: (s) => [{ d: rect(2.75, 5, 18.5, 14, s.rect), fill: true },
     { d: rounded([[6.25, 11.25], [6.25, 8.5], [9.5, 8.5]], s.corner * 0.5) + rounded([[17.75, 12.75], [17.75, 15.5], [14.5, 15.5]], s.corner * 0.5), knock: true }],
   paragraph: () => [{ d: "M13.25 4.25H10a4 4 0 0 0 0 8h3.25Z", fill: true }, { d: line([13.25, 4.25], [13.25, 19.75]) + line([17, 4.25], [17, 19.75]) + line([13.25, 4.25], [18.75, 4.25]) }],
+  // Batch 13: shared gaps from the 29 Nov audit (/mnt/project-files/icons/external-icons-audit-2026-11-29.md).
+  // Undo and redo are one arc with refresh's corner head, mirrored.
+  undo: (s) => [{ d: rounded([[3.75, 8], [3.75, 13.5], [9.25, 13.5]], s.tip) + "M20.25 17.5A8.25 8.25 0 0 0 5.24 12.77" }],
+  redo: (s) => [{ d: rounded(flip([[3.75, 8], [3.75, 13.5], [9.25, 13.5]]), s.tip) + "M3.75 17.5A8.25 8.25 0 0 1 18.76 12.77" }],
+  archive: (s) => [
+    { d: rect(3.25, 4.25, 17.5, 4.5, s.rect * 0.6), fill: true },
+    { d: rounded([[4.75, 8.75], [4.75, 19.75], [19.25, 19.75], [19.25, 8.75]], s.corner), fill: true },
+    { d: line([10, 12.75], [14, 12.75]), knock: true },
+  ],
+  at: () => [{ d: circle(12, 12, 3.5) }, { d: "M15.5 8.5V13.25a2.5 2.5 0 0 0 5 0V12A8.5 8.5 0 1 0 18.51 17.46" }],
+  zoomIn: () => [
+    { d: circle(10.75, 10.75, 6.5), fill: true }, { d: line([15.5, 15.5], [20, 20]) },
+    { d: line([10.75, 8.25], [10.75, 13.25]) + line([8.25, 10.75], [13.25, 10.75]), knock: true },
+  ],
+  zoomOut: () => [
+    { d: circle(10.75, 10.75, 6.5), fill: true }, { d: line([15.5, 15.5], [20, 20]) },
+    { d: line([8.25, 10.75], [13.25, 10.75]), knock: true },
+  ],
 });
